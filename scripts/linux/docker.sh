@@ -31,3 +31,18 @@ else
     sudo usermod -aG docker "$USER"
     info "Added $USER to docker group (log out/in to apply)"
 fi
+
+# Cap container log size (default json-file logs grow forever)
+if [[ ! -f /etc/docker/daemon.json ]]; then
+    sudo tee /etc/docker/daemon.json > /dev/null << 'JSON'
+{
+  "log-driver": "json-file",
+  "log-opts": { "max-size": "10m", "max-file": "3" },
+  "features": { "buildkit": true }
+}
+JSON
+    sudo systemctl restart docker
+    info "Docker log rotation configured"
+else
+    warn "/etc/docker/daemon.json exists, leaving it alone"
+fi
