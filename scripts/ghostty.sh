@@ -1,13 +1,10 @@
 #!/usr/bin/env bash
 # Configure Ghostty terminal emulator
 
-header "Configuring Ghostty"
+
 
 GHOSTTY_DIR="$HOME/.config/ghostty"
-mkdir -p "$GHOSTTY_DIR"
 
-if [[ ! -f "$GHOSTTY_DIR/config" ]]; then
-    info "Writing Ghostty config"
     cat > "$GHOSTTY_DIR/config" << 'GHOSTTY'
 # Font
 font-family = JetBrainsMono Nerd Font
@@ -34,6 +31,3 @@ shell-integration = zsh
 # Performance
 auto-update = check
 GHOSTTY
-else
-    warn "Ghostty config already exists, skipping"
-fi

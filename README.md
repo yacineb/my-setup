@@ -135,3 +135,26 @@ All languages get AI-powered code completions via [helix-gpt](https://github.com
 ## Customization
 
 All configs live in `~/.config/<tool>/`. Edit them directly or re-run the setup script sections you need.
+
+## Linux (TUXEDO OS / Ubuntu, Wayland)
+
+```bash
+./setup-linux.sh                 # everything
+./setup-linux.sh docker mise   # only some steps (prerequisites always run)
+```
+
+| Step | What it does |
+|------|--------------|
+| `base` | Prerequisites: archive tools, build-essential, cmake, autotools, dev headers |
+| `fonts` | JetBrainsMono Nerd Font |
+| `brew` | Homebrew on Linux + the **same formulae** as `scripts/homebrew.sh` |
+| `extras` | eza, btop, dust, tldr, xh, yq, just, hyperfine, direnv, watchexec, gh, glow, sd, procs, kubectx, helm, kubectl |
+| `docker` | Docker Engine + compose, docker group, log rotation |
+| `mise` | Node LTS, Go, Python 3.13, uv — global defaults in `~/.config/mise/config.toml`, per-project via `mise use` (reads `.nvmrc`, `.python-version` too) |
+| `rustup` | Rust stable + rust-analyzer, clippy, rustfmt |
+| `infra` | Same as macOS: k9s, krew + plugins, lazydocker |
+| `git` | Same as macOS (delta, ec, worktree aliases) + sane defaults |
+| `shell` | Starship (same config as macOS), ble.sh autosuggestions + highlighting, zoxide (`z`/`zi`), smart tab completion, atuin history (Ctrl+R / Up), fzf (Ctrl+T, Alt+C, `**<Tab>`) |
+| `sysctl` | Higher inotify limits for LSPs / file watchers |
+| `keyboard` | French layout for KDE, SDDM and console (`KB_VARIANT=mac` etc.) |
+| `ghostty` | Same config as macOS (read from `scripts/ghostty.sh`) + Ctrl+C/V, splits |

@@ -1,10 +1,6 @@
 #!/usr/bin/env bash
 # Configure Starship prompt
 
-header "Configuring Starship"
-
-if [[ ! -f "$HOME/.config/starship.toml" ]]; then
-    info "Writing Starship config"
     cat > "$HOME/.config/starship.toml" << 'STARSHIP_CFG'
 format = """
 $directory\
@@ -85,6 +81,4 @@ min_time = 2_000
 format = "[$duration]($style)"
 style = "bold yellow"
 STARSHIP_CFG
-else
-    warn "Starship config already exists, skipping"
-fi
+
