@@ -34,7 +34,8 @@ $SHARED_CFG
 # ----- Linux overrides -----
 shell-integration = detect
 gtk-single-instance = true
-window-decoration = auto
+window-decoration = client
+gtk-titlebar = true
 
 # Clipboard: Ctrl+C / Ctrl+V
 keybind = performable:ctrl+c=copy_to_clipboard
