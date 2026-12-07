@@ -47,6 +47,17 @@ TAB: menu-complete
 "\e[B": history-search-forward
 BLOCK
 
+# --- atuin (via mise if not already installed, e.g. by the brew step) ---
+if ! command -v atuin &>/dev/null && ! "$HOME/.local/bin/mise" which atuin &>/dev/null; then
+    if [[ -x "$HOME/.local/bin/mise" ]]; then
+        info "Installing atuin with mise"
+        "$HOME/.local/bin/mise" use -g atuin@latest
+        eval "$("$HOME/.local/bin/mise" env -s bash)"
+    else
+        warn "atuin not found — run the brew or mise step first"
+    fi
+fi
+
 # --- atuin config ---
 ATUIN_CFG="$HOME/.config/atuin/config.toml"
 if [[ ! -f "$ATUIN_CFG" ]]; then
@@ -67,7 +78,7 @@ ATUIN
     info "Wrote $ATUIN_CFG"
 fi
 if command -v atuin &>/dev/null && [[ ! -f "$HOME/.local/share/atuin/.imported" ]]; then
-    atuin import auto && touch "$HOME/.local/share/atuin/.imported"
+    atuin import auto && mkdir -p "$HOME/.local/share/atuin" && touch "$HOME/.local/share/atuin/.imported"
 fi
 
 # --- .bashrc block (guards skip anything already initialized earlier) ---
