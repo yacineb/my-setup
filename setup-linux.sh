@@ -6,12 +6,12 @@ set -euo pipefail
 # Assumes Ghostty is already installed.
 # Installs: Nerd Font, Homebrew + the same CLI tools as macOS, dev extras,
 #           Docker, nvm (+ Node LTS), uv, Go, rustup, infra tools
-# Configures: git, inotify limits, French keyboard, Ghostty (same as macOS
+# Configures: git, bash (starship, ble.sh, zoxide, atuin, fzf), inotify limits, French keyboard, Ghostty (same as macOS
 #             + Ctrl+C / Ctrl+V)
 #
 # Run a subset:   ./setup-linux.sh docker golang
 # Steps (base = prerequisites, always run):
-#   base fonts brew extras docker nvm uv golang rustup infra git sysctl keyboard ghostty
+#   base fonts brew extras docker nvm uv golang rustup infra git shell sysctl keyboard ghostty
 # =============================================================================
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -23,7 +23,7 @@ if [[ $EUID -eq 0 ]]; then
     exit 1
 fi
 
-ALL_STEPS=(base fonts brew extras docker nvm uv golang rustup infra git sysctl keyboard ghostty)
+ALL_STEPS=(base fonts brew extras docker nvm uv golang rustup infra git shell sysctl keyboard ghostty)
 STEPS=("$@")
 [[ ${#STEPS[@]} -eq 0 ]] && STEPS=("${ALL_STEPS[@]}")
 

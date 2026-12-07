@@ -153,6 +153,7 @@ All configs live in `~/.config/<tool>/`. Edit them directly or re-run the setup 
 | `nvm` / `uv` / `golang` / `rustup` | Language toolchains |
 | `infra` | Same as macOS: k9s, krew + plugins, lazydocker |
 | `git` | Same as macOS (delta, ec, worktree aliases) + sane defaults |
+| `shell` | Starship (same config as macOS), ble.sh autosuggestions + highlighting, zoxide (`z`/`zi`), smart tab completion, atuin history (Ctrl+R / Up), fzf (Ctrl+T, Alt+C, `**<Tab>`) |
 | `sysctl` | Higher inotify limits for LSPs / file watchers |
 | `keyboard` | French layout for KDE, SDDM and console (`KB_VARIANT=mac` etc.) |
 | `ghostty` | Same config as macOS (read from `scripts/ghostty.sh`) + Ctrl+C/V, splits |

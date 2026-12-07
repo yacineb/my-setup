@@ -16,7 +16,7 @@ BASE_PKGS=(
     libssl-dev zlib1g-dev libffi-dev libbz2-dev libreadline-dev
     libsqlite3-dev liblzma-dev libncurses-dev
     # Misc
-    git file procps dbus
+    git file procps dbus gawk make
 )
 
 MISSING=()

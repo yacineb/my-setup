@@ -46,10 +46,6 @@ done
 tldr --update &>/dev/null || true
 
 append_block "$BASHRC" "dev-extras" << 'BLOCK'
-# direnv: load .envrc per directory
-command -v direnv >/dev/null && eval "$(direnv hook bash)"
-# atuin: searchable shell history (Ctrl+R)
-command -v atuin >/dev/null && eval "$(atuin init bash)"
 # eza as ls
 if command -v eza >/dev/null; then
     alias ls="eza --icons --group-directories-first"
