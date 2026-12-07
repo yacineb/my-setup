@@ -1,24 +1,21 @@
 #!/usr/bin/env bash
 # Set up shell integrations in .zshrc
 
-header "Shell integration"
 
-ZSHRC="$HOME/.zshrc"
+ZSHRC="$HOME/.bashrc"
 MARKER="# --- terminal-dev-setup ---"
 
-if ! grep -q "$MARKER" "$ZSHRC" 2>/dev/null; then
-    info "Adding shell integrations to .zshrc"
     cat >> "$ZSHRC" << SHELL
 
 $MARKER
 # Starship prompt
-eval "\$(starship init zsh)"
+eval "\$(starship init bash)"
 
 # Zoxide (smart cd)
-eval "\$(zoxide init zsh)"
+eval "\$(zoxide init bash)"
 
 # fzf keybindings
-source <(fzf --zsh)
+source <(fzf --bash)
 
 # Aliases
 alias lg="lazygit"
@@ -49,6 +46,4 @@ function ya() {
 }
 $MARKER
 SHELL
-else
-    warn "Shell integrations already present in .zshrc, skipping"
-fi
+

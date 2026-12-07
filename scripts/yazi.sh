@@ -1,13 +1,10 @@
 #!/usr/bin/env bash
 # Configure Yazi file manager
 
-header "Configuring Yazi"
 
 YAZI_DIR="$HOME/.config/yazi"
 mkdir -p "$YAZI_DIR"
 
-if [[ ! -f "$YAZI_DIR/yazi.toml" ]]; then
-    info "Writing Yazi config"
     cat > "$YAZI_DIR/yazi.toml" << 'YAZI_CFG'
 [manager]
 ratio = [1, 3, 4]
@@ -25,6 +22,3 @@ edit = [
 max_width = 1000
 max_height = 1000
 YAZI_CFG
-else
-    warn "Yazi config already exists, skipping"
-fi
