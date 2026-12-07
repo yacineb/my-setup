@@ -49,9 +49,50 @@ eval "$("$HOME/.local/bin/mise" activate bash)"
 export PATH="$PATH:$HOME/go/bin"
 BLOCK
 
-# Leftovers from the old nvm / Go tarball setup would shadow or confuse mise
-if [[ -d "$HOME/.nvm" ]] || [[ -d /usr/local/go ]]; then
-    warn "Old installs found (mise's versions take precedence once activated):"
-    [[ -d "$HOME/.nvm" ]] && echo "    ~/.nvm       → remove with: rm -rf ~/.nvm, and delete the NVM_DIR lines in ~/.bashrc"
-    [[ -d /usr/local/go ]] && echo "    /usr/local/go → remove with: sudo rm -rf /usr/local/go, and the /usr/local/go/bin PATH lines"
+# --- Migrate away from nvm and the /usr/local/go tarball ---
+backup_rc() {
+    [[ -f "$1" ]] && cp "$1" "$1.bak.$(date +%Y%m%d-%H%M%S)"
+}
+
+if [[ -d "$HOME/.nvm" ]]; then
+    info "Migrating from nvm"
+    # Reinstall real global npm packages (skip npm/corepack and dangling links)
+    NVM_GLOBALS=()
+    for mod in "$HOME"/.nvm/versions/node/*/lib/node_modules/*; do
+        name="$(basename "$mod")"
+        [[ "$name" == npm || "$name" == corepack ]] && continue
+        [[ -e "$mod/package.json" ]] || continue
+        [[ -L "$mod" ]] && continue
+        NVM_GLOBALS+=("$name")
+    done
+    if [[ ${#NVM_GLOBALS[@]} -gt 0 ]]; then
+        info "Reinstalling global npm packages: ${NVM_GLOBALS[*]}"
+        "$MISE" exec node -- npm install -g "${NVM_GLOBALS[@]}" || warn "Some globals failed to reinstall"
+    fi
+    rm -rf "$HOME/.nvm"
+    info "Removed ~/.nvm"
 fi
+if grep -q 'NVM_DIR' "$BASHRC" 2>/dev/null; then
+    backup_rc "$BASHRC"
+    sed -i -e '/^export NVM_DIR="\$HOME\/\.nvm"$/d' \
+           -e '/\$NVM_DIR\/nvm\.sh/d' \
+           -e '/\$NVM_DIR\/bash_completion/d' "$BASHRC"
+    info "Removed nvm lines from $BASHRC"
+fi
+
+if [[ -d /usr/local/go ]]; then
+    if sudo rm -rf /usr/local/go; then
+        info "Removed /usr/local/go"
+    else
+        warn "Could not remove /usr/local/go — run: sudo rm -rf /usr/local/go"
+    fi
+fi
+for rc in "$BASHRC" "$HOME/.profile"; do
+    if grep -q '/usr/local/go/bin' "$rc" 2>/dev/null; then
+        backup_rc "$rc"
+        # The "# go" case-block written by the Go installer docs, then any stray PATH lines
+        perl -0pi -e 's/# go\ncase ":\$PATH:" in\n\s*\*:\/usr\/local\/go\/bin:\*\) ;;\n\s*\*\) export PATH="\$PATH:\/usr\/local\/go\/bin" ;;\nesac\n//' "$rc"
+        sed -i '\#^export PATH=.*/usr/local/go/bin[^:]*$#d' "$rc"
+        info "Removed /usr/local/go PATH lines from $rc"
+    fi
+done

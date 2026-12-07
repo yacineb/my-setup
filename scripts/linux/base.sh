@@ -38,3 +38,13 @@ for cmd in curl wget tar gzip unzip gcc make git gpg; do
     command -v "$cmd" &>/dev/null || { err "Missing required command: $cmd"; exit 1; }
 done
 info "Prerequisites OK"
+
+# ~/.local/bin: user binaries (mise, uv, claude, ...) must exist and be on PATH
+mkdir -p "$HOME/.local/bin"
+append_block "$BASHRC" "local-bin" << 'BLOCK'
+case ":$PATH:" in
+    *":$HOME/.local/bin:"*) ;;
+    *) export PATH="$HOME/.local/bin:$PATH" ;;
+esac
+BLOCK
+export PATH="$HOME/.local/bin:$PATH"
