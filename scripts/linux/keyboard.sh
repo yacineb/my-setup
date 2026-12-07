@@ -8,14 +8,32 @@ header "Keyboard (French)"
 KB_LAYOUT="fr"
 KB_MODEL="${KB_MODEL:-pc105}"
 # Default: keep the variant currently configured system-wide
-KB_VARIANT="${KB_VARIANT-$(localectl status | awk -F': ' '/X11 Variant/ {print $2}')}"
+if [[ -f /etc/default/keyboard ]]; then
+    KB_VARIANT="${KB_VARIANT-$(. /etc/default/keyboard; echo "${XKBVARIANT:-}")}"
+else
+    KB_VARIANT="${KB_VARIANT-$(localectl status | awk -F': ' '/X11 Variant/ {print $2}')}"
+fi
 
 info "Layout: $KB_LAYOUT, variant: ${KB_VARIANT:-<standard>}"
 
 # System-wide: SDDM login screen, new users, and the virtual console
-sudo localectl set-x11-keymap "$KB_LAYOUT" "$KB_MODEL" "$KB_VARIANT"
-sudo localectl set-keymap "$KB_LAYOUT${KB_VARIANT:+-$KB_VARIANT}" 2>/dev/null \
-    || sudo localectl set-keymap "$KB_LAYOUT"
+if [[ -f /etc/default/keyboard ]] && (. /etc/default/keyboard;
+        [[ "${XKBMODEL:-}" == "$KB_MODEL" && "${XKBLAYOUT:-}" == "$KB_LAYOUT" && "${XKBVARIANT:-}" == "$KB_VARIANT" ]]); then
+    info "System keyboard already set in /etc/default/keyboard, skipping"
+elif [[ -f /etc/default/keyboard ]]; then
+    # Debian/Ubuntu: localed refuses set-x11-keymap; /etc/default/keyboard is the source of truth
+    sudo sed -i \
+        -e "s/^XKBMODEL=.*/XKBMODEL=\"$KB_MODEL\"/" \
+        -e "s/^XKBLAYOUT=.*/XKBLAYOUT=\"$KB_LAYOUT\"/" \
+        -e "s/^XKBVARIANT=.*/XKBVARIANT=\"$KB_VARIANT\"/" \
+        /etc/default/keyboard
+    # Apply to the virtual console (no-op / harmless outside a TTY)
+    command -v setupcon >/dev/null && sudo setupcon --keyboard-only --force 2>/dev/null || true
+else
+    sudo localectl set-x11-keymap "$KB_LAYOUT" "$KB_MODEL" "$KB_VARIANT"
+    sudo localectl set-keymap "$KB_LAYOUT${KB_VARIANT:+-$KB_VARIANT}" 2>/dev/null \
+        || sudo localectl set-keymap "$KB_LAYOUT"
+fi
 
 # KDE Plasma session (Wayland reads its layout from kxkbrc, not localectl)
 KWRITE="$(command -v kwriteconfig6 || command -v kwriteconfig5 || true)"
