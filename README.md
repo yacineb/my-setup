@@ -140,7 +140,7 @@ All configs live in `~/.config/<tool>/`. Edit them directly or re-run the setup 
 
 ```bash
 ./setup-linux.sh                 # everything
-./setup-linux.sh docker golang   # only some steps (prerequisites always run)
+./setup-linux.sh docker mise   # only some steps (prerequisites always run)
 ```
 
 | Step | What it does |
@@ -150,7 +150,8 @@ All configs live in `~/.config/<tool>/`. Edit them directly or re-run the setup 
 | `brew` | Homebrew on Linux + the **same formulae** as `scripts/homebrew.sh` |
 | `extras` | eza, btop, dust, tldr, xh, yq, just, hyperfine, direnv, watchexec, gh, glow, sd, procs, kubectx, helm, kubectl |
 | `docker` | Docker Engine + compose, docker group, log rotation |
-| `nvm` / `uv` / `golang` / `rustup` | Language toolchains |
+| `mise` | Node LTS, Go, Python 3.13, uv — global defaults in `~/.config/mise/config.toml`, per-project via `mise use` (reads `.nvmrc`, `.python-version` too) |
+| `rustup` | Rust stable + rust-analyzer, clippy, rustfmt |
 | `infra` | Same as macOS: k9s, krew + plugins, lazydocker |
 | `git` | Same as macOS (delta, ec, worktree aliases) + sane defaults |
 | `shell` | Starship (same config as macOS), ble.sh autosuggestions + highlighting, zoxide (`z`/`zi`), smart tab completion, atuin history (Ctrl+R / Up), fzf (Ctrl+T, Alt+C, `**<Tab>`) |
