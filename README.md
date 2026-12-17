@@ -1,6 +1,6 @@
 # Terminal-First Dev Setup
 
-A lightweight, keyboard-driven development environment replacing Cursor/VSCode.
+A lightweight, keyboard-driven development environment.
 
 For pure nerds — a 360° dev experience in pure terminal. No Electron, no GUI, no mouse. Just your keyboard, a grid of panes, and blazing-fast tools that do one thing well. Edit, navigate, search, diff, commit — all without ever leaving the terminal.
 
